@@ -323,6 +323,37 @@
             });
           });
         });
+
+        // Optical Portrait Lightbox
+        var lb = document.createElement('div');
+        lb.className = 'portrait-lightbox';
+        lb.id = 'portraitLightbox';
+        lb.innerHTML =
+          '<div class="portrait-lightbox-frame">' +
+            '<button type="button" class="portrait-lightbox-close" id="portraitLbClose">CLOSE [ESC]</button>' +
+            '<img id="portraitLbImg" src="" alt="">' +
+            '<div class="portrait-lightbox-caption" id="portraitLbCaption"></div>' +
+          '</div>';
+        document.body.appendChild(lb);
+
+        var lbImg = lb.querySelector('#portraitLbImg');
+        var lbCap = lb.querySelector('#portraitLbCaption');
+
+        function closeLb() { lb.classList.remove('is-open'); }
+        lb.querySelector('#portraitLbClose').addEventListener('click', closeLb);
+        lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lb.classList.contains('is-open')) closeLb();
+        });
+
+        document.querySelectorAll('.character-portrait, .character-portrait-rect').forEach(function (img) {
+          img.addEventListener('click', function () {
+            lbImg.src = img.getAttribute('src');
+            lbImg.alt = img.getAttribute('alt') || '';
+            lbCap.textContent = 'OPTICAL ARCHIVE // ' + (img.getAttribute('alt') || '');
+            lb.classList.add('is-open');
+          });
+        });
       });
     </script>
     <script src="scripts/syncretic-fx.js" defer></script>

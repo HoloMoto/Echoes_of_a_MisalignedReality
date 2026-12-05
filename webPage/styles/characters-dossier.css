@@ -49,6 +49,10 @@
   padding: 0.75rem;
 }
 
+.character-illustration.optical-plate-circle .character-portrait {
+  object-position: center 18%;
+}
+
 .character-card-detailed .character-portrait-rect {
   width: 100%;
   height: 100%;
@@ -56,6 +60,70 @@
   object-position: center 15%;
   mix-blend-mode: multiply;
   transition: transform 0.35s ease;
+  cursor: zoom-in;
+}
+
+.character-illustration.optical-plate-circle {
+  cursor: zoom-in;
+}
+
+/* Portrait Lightbox */
+.portrait-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 16000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(2, 6, 14, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+.portrait-lightbox.is-open {
+  display: flex;
+}
+
+.portrait-lightbox-frame {
+  position: relative;
+  max-width: min(92vw, 560px);
+  max-height: 88vh;
+  padding: 1rem;
+  border: 1px solid var(--df-cyan);
+  background: radial-gradient(circle, rgba(238, 248, 253, 0.98), rgba(208, 230, 244, 0.94));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 36px var(--df-glow);
+}
+
+.portrait-lightbox-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  mix-blend-mode: multiply;
+}
+
+.portrait-lightbox-caption {
+  margin-top: 0.65rem;
+  text-align: center;
+  font-family: 'Share Tech Mono', 'Noto Sans JP', monospace;
+  font-size: 0.85rem;
+  color: #0e7490;
+  letter-spacing: 0.1em;
+}
+
+.portrait-lightbox-close {
+  position: absolute;
+  top: -2.4rem;
+  right: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--df-line);
+  background: rgba(4, 12, 24, 0.9);
+  color: var(--df-cyan);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
 }
 
 .character-card-detailed:hover .character-portrait-rect {
