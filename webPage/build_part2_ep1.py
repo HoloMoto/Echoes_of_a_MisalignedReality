@@ -42,6 +42,9 @@ nav = """
                             <i class="fas fa-list"></i>
                             エピソード一覧に戻る
                         </a>
+                        <a href="part2_episode2.html" class="btn btn-primary">
+                            次話 <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
 """
