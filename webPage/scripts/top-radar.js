@@ -1,6 +1,6 @@
 /**
  * Top Radar Interactive Signal Explorer, Inline Novel Reader & Rurimi Hologram Canvas
- * - Lets readers explore Episodes (#1..#7, #2-1..#2-2) and Keywords right inside the Top Radar
+ * - Lets readers explore Episodes (#1..#15, #2-1..#2-2) and Keywords right inside the Top Radar
  * - Reads actual novel text live from episode*.html / part2_episode*.html
  * - Includes Rurimi Server 3D Wireframe Dam-Lake Canvas visualizer
  */
@@ -8,67 +8,67 @@
   'use strict';
 
   var RADAR_NODES = [
-    // Inner orbit: Published Episodes (Part 1 #1-#7, Part 2 #2-1..#2-2)
+    // Inner orbit (ring 0.38): Part 1 #1-#8
     {
       id: 'ep1',
       kind: 'episode',
-      ring: 0.42,
-      angle: -Math.PI * 0.45,
+      ring: 0.38,
+      angle: -Math.PI * 0.5,
       code: '#1',
       label: 'Contact',
-      sub: '第1部 第1話 / デジャブ',
+      sub: '第1部 第1話 / 箱庭のデジャブ',
       url: 'episode1.html',
       desc: '退屈な日常の中、千花はスマートアイなしで町の内側に触れ、神田響と出会う。'
     },
     {
       id: 'ep2',
       kind: 'episode',
-      ring: 0.42,
-      angle: -Math.PI * 0.22,
+      ring: 0.38,
+      angle: -Math.PI * 0.25,
       code: '#2',
       label: 'Log',
-      sub: '第1部 第2話 / ログ',
+      sub: '第1部 第2話 / 不在のログ',
       url: 'episode2.html',
       desc: 'カイと綾との記憶、旧校舎のメモリー、そして黒塗りの報告書が千花の日常を揺らす。'
     },
     {
       id: 'ep3',
       kind: 'episode',
-      ring: 0.42,
-      angle: 0.02,
+      ring: 0.38,
+      angle: 0.0,
       code: '#3',
       label: 'Boundary',
-      sub: '第1部 第3話 / メモリーのあと',
+      sub: '第1部 第3話 / 現象学的残響',
       url: 'episode3.html',
       desc: '報告書の余韻。旧体育館の不在。職員室で、倒れたことが別の言葉に変わる。'
     },
     {
       id: 'ep4',
       kind: 'episode',
-      ring: 0.42,
+      ring: 0.38,
       angle: Math.PI * 0.25,
       code: '#4',
       label: 'Cracking Sandbox',
-      sub: '第1部 第4話 / ひびく Sandbox',
+      sub: '第1部 第4話 / 砂上の箱庭',
       url: 'episode4.html',
       desc: '日常の箱庭にひびが入る。家で、千花の世界が音を立てて崩れ落ちる。'
     },
     {
       id: 'ep5',
       kind: 'episode',
-      ring: 0.42,
-      angle: Math.PI * 0.48,
+      ring: 0.38,
+      angle: Math.PI * 0.5,
       code: '#5',
       label: 'Aporia',
-      sub: '第1部 第5話 / 行き詰まり',
+      sub: '第1部 第5話 / 暗転のアポリア',
       url: 'episode5.html',
       desc: '止まらない町。神田の救出。木村と赤いバイクの脱出。千花は家へ戻れなくなる。'
     },
     {
       id: 'ep6',
       kind: 'episode',
-      ring: 0.42,
-      angle: Math.PI * 0.72,
+      ring: 0.38,
+      angle: Math.PI * 0.75,
       code: '#6',
       label: 'Existential Exodus',
       sub: '第1部 第6話 / 実存のエクソダス',
@@ -78,22 +78,112 @@
     {
       id: 'ep7',
       kind: 'episode',
-      ring: 0.42,
-      angle: Math.PI * 0.96,
+      ring: 0.38,
+      angle: Math.PI * 1.0,
       code: '#7',
-      label: 'Boundary Noise',
-      sub: '第1部 第7話 / 境界のノイズ',
+      label: 'Solipsism',
+      sub: '第1部 第7話 / 自他の境界線',
       url: 'episode7.html',
-      desc: '瑠璃見サーバー施設からの接続ノイズに引き戻される千花は、御厨玲奈の助言で「窓」を作る術を知る。'
+      desc: '「窓」を作る術を得て町へ引き返す千花だが、農道で青い血の自動人形タロスに待ち伏せされる。'
+    },
+    {
+      id: 'ep8',
+      kind: 'episode',
+      ring: 0.38,
+      angle: -Math.PI * 0.75,
+      code: '#8',
+      label: 'Analog Heart',
+      sub: '第1部 第8話 / 紅い翼のパラドックス',
+      url: 'episode8.html',
+      desc: '中継施設で過去と罪悪感に向き合う綾。そこへ《イータ》の無人機群と狐の包囲網が襲いかかる。'
+    },
+
+    // Middle orbit (ring 0.58): Part 1 #9-#15 & Part 2 #2-1..#2-2
+    {
+      id: 'ep9',
+      kind: 'episode',
+      ring: 0.58,
+      angle: -Math.PI * 0.44,
+      code: '#9',
+      label: 'Black File',
+      sub: '第1部 第9話 / 抹消されたシニフィアン',
+      url: 'episode9.html',
+      desc: '役場職員の皮を被った狐を排除し、旧資料館の地下で荒木紘一の「黒いファイル」を掴む。'
+    },
+    {
+      id: 'ep10',
+      kind: 'episode',
+      ring: 0.58,
+      angle: -Math.PI * 0.22,
+      code: '#10',
+      label: 'Phase 2',
+      sub: '第1部 第10話 / パノプティコンの適応試験',
+      url: 'episode10.html',
+      desc: '炎を背に現れた霧崎譲は「社会適応試験」の真実を語る。脱出した先には手術台と化した町があった。'
+    },
+    {
+      id: 'ep11',
+      kind: 'episode',
+      ring: 0.58,
+      angle: 0.0,
+      code: '#11',
+      label: 'Sutured Qualia',
+      sub: '第1部 第11話 / 縫合されたクオリア',
+      url: 'episode11.html',
+      desc: '浄水場で明かされる「縫合糸」としてのコアと麻酔下覚醒。隣接する新制御棟から高圧水が逆流する。'
+    },
+    {
+      id: 'ep12',
+      kind: 'episode',
+      ring: 0.58,
+      angle: Math.PI * 0.22,
+      code: '#12',
+      label: 'Operating Theater',
+      sub: '第1部 第12話 / 無影灯の箱庭',
+      url: 'episode12.html',
+      desc: '銀翼プレートに封じられた白い手術室の映像と荒木の謝罪。《神楽》が百八十秒の盲点を切り開く。'
+    },
+    {
+      id: 'ep13',
+      kind: 'episode',
+      ring: 0.58,
+      angle: Math.PI * 0.44,
+      code: '#13',
+      label: 'Determinism',
+      sub: '第1部 第13話 / 同期観測線の亡霊',
+      url: 'episode13.html',
+      desc: '旧体育館の床下に隠された同期観測線。霧崎の決定論を振り切り、神田と木村を殿に残して地下へ走る。'
+    },
+    {
+      id: 'ep14',
+      kind: 'episode',
+      ring: 0.58,
+      angle: Math.PI * 0.66,
+      code: '#14',
+      label: 'Ghost in the Cradle',
+      sub: '第1部 第14話 / 箱庭のイカロス',
+      url: 'episode14.html',
+      desc: '浸水と掃討機が迫る導水路で春の旧体育館へ引き込まれる千花。カイは鎖を拒み、罠の弁を警告する。'
+    },
+    {
+      id: 'ep15',
+      kind: 'episode',
+      ring: 0.58,
+      angle: Math.PI * 0.88,
+      code: '#15',
+      label: 'Moral Hazard',
+      sub: '第1部 第15話 / 麻酔なき覚醒',
+      url: 'episode15.html',
+      desc: '湖底のアナログハッチで暴かれる紺虹峠の選択。銃口を向けた霧崎譲に、システム自身の冷酷な処理が下る。'
     },
     {
       id: 'p2ep1',
       kind: 'episode',
       ring: 0.58,
-      angle: -Math.PI * 0.78,
+      angle: -Math.PI * 0.88,
       code: '#2-1',
       label: 'Old Electric Street',
-      sub: '第2部 第1話 / 旧電気街',
+      sub: '第2部 第1話 / 延長された実存',
       url: 'part2_episode1.html',
       desc: '2076年、吉祥寺・旧電気街。機械が嘘に負ける夜、千花だけが拾える一本がある。'
     },
@@ -101,7 +191,7 @@
       id: 'p2ep2',
       kind: 'episode',
       ring: 0.58,
-      angle: -Math.PI * 0.61,
+      angle: -Math.PI * 0.66,
       code: '#2-2',
       label: 'Analog Hack',
       sub: '第2部 第2話 / 追認されるクオリア',
@@ -174,7 +264,18 @@
       label: 'アナログハッチ / 窓',
       sub: 'KEYWORD // MANUAL & WINDOW',
       desc: 'デジタル制御の網から身を守るための、物理的あるいは認知的な「外側の支点」。',
-      spoiler: '紙の文字、インクのメモ、消しゴムの欠片、そして「扉を無理に塞がず小さな窓にして一つだけ掴む」技術——情報を遮断せず己を保つ鍵。'
+      spoiler: '水冷系緊急排水弁のようなネットワーク非接続の機械式機構、そして「扉を無理に塞がず小さな窓にして一点だけ掴む」認知制御技術。'
+    },
+    {
+      id: 'kw-talos',
+      kind: 'keyword',
+      ring: 0.8,
+      angle: -Math.PI * 0.62,
+      code: 'AUTOMATON',
+      label: 'フィジカルAI「タロス」',
+      sub: 'KEYWORD // FOX_DROID',
+      desc: '公安十三課が極秘運用する戦術自動人形（Tactical Automaton Lethal Operations System）。スサノオ側の符丁は「狐」。',
+      spoiler: '人工皮膚を備え外見では人間と識別不能だが、血の代わりに青い循環液が流れ、阿寒湖底の《イータ》がクラウド制御するロボット三原則なき致死兵器。'
     },
 
     // Easter Egg Hidden Nodes (visible when RAW VISION is active!)
@@ -353,7 +454,7 @@
       ctx.stroke();
 
       // Concentric radar rings
-      [0.42, 0.58, 0.8, 1.0].forEach(function (ratio, idx) {
+      [0.38, 0.58, 0.8, 1.0].forEach(function (ratio, idx) {
         ctx.strokeStyle =
           idx === 2 ? 'rgba(' + violet + ', 0.26)' : 'rgba(' + cyan + ', 0.2)';
         ctx.setLineDash(idx === 1 ? [4, 6] : []);

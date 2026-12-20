@@ -2,7 +2,7 @@
  * Episode cache SW — serve prefetched episode HTML and shared assets.
  * Scope: webPage/
  */
-const CACHE_NAME = 'hs-episode-cache-v4';
+const CACHE_NAME = 'hs-episode-cache-v5';
 
 self.addEventListener('install', function () {
   self.skipWaiting();
@@ -28,7 +28,7 @@ self.addEventListener('activate', function (event) {
 
 function isPublishedEpisodeHtml(url) {
   var p1 = url.pathname.match(/\/episode(\d+)\.html$/i);
-  if (p1) return parseInt(p1[1], 10) >= 1 && parseInt(p1[1], 10) <= 7;
+  if (p1) return parseInt(p1[1], 10) >= 1 && parseInt(p1[1], 10) <= 15;
   var p2 = url.pathname.match(/\/part2_episode(\d+)\.html$/i);
   if (p2) return parseInt(p2[1], 10) >= 1 && parseInt(p2[1], 10) <= 2;
   return false;

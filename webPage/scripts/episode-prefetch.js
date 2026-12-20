@@ -1,12 +1,12 @@
 /**
  * Episode prefetch / cache — while reading N, warm-load N+1 (and its images).
- * Strictly honors published boundaries: Part 1 (#1..#7) and Part 2 (#2-1..#2-2).
+ * Strictly honors published boundaries: Part 1 (#1..#15) and Part 2 (#2-1..#2-2).
  */
 (function () {
   'use strict';
 
-  var CACHE_NAME = 'hs-episode-cache-v4';
-  var MAX_PART1 = 7;
+  var CACHE_NAME = 'hs-episode-cache-v5';
+  var MAX_PART1 = 15;
   var MAX_PART2 = 2;
   var SW_URL = 'sw.js';
 
