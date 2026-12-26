@@ -2,7 +2,7 @@
  * Episode cache SW — serve prefetched episode HTML and shared assets.
  * Scope: webPage/
  */
-const CACHE_NAME = 'hs-episode-cache-v5';
+const CACHE_NAME = 'hs-episode-cache-v6';
 
 self.addEventListener('install', function () {
   self.skipWaiting();
