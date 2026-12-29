@@ -6,6 +6,9 @@ IMG_MD_RE = re.compile(r'^!\[(.*?)\]\((.+?)\)$')
 HR_RE = re.compile(r'^-{3,}$')
 SCENE_MARK_RE = re.compile(r'^[ー―─-]{3,}$')
 SCENE_BREAK_HTML = '                <p class="scene-break">ーーーー</p>\n\n'
+RUBY_RE = re.compile(r'[（(]([^（(）)\n]{1,120})[）)]')
+RUBY_CORE_RE = re.compile(r'[一-龥々〆ヵヶァ-ヶーA-Za-zＡ-Ｚａ-ｚ0-9０-９]')
+RUBY_HIRA_RE = re.compile(r'[ぁ-ん]')
 
 
 def html_escape(text):
@@ -15,6 +18,73 @@ def html_escape(text):
         .replace('>', '&gt;')
         .replace('"', '&quot;')
     )
+
+
+def ruby_base_start(text, end, min_pos=0):
+    if end > min_pos and re.match(r'[A-Za-z0-9.?!\'"]', text[end - 1]):
+        i = end
+        while i > min_pos:
+            ch = text[i - 1]
+            if re.match(r'[A-Za-z0-9]', ch):
+                i -= 1
+            elif ch in " -',.:;/?!\"" and i - 1 > min_pos and re.match(r'[A-Za-z0-9]', text[i - 2]):
+                i -= 1
+            else:
+                break
+        if i < end:
+            return i
+    i = end
+    while i > min_pos and RUBY_CORE_RE.match(text[i - 1]):
+        i -= 1
+    while i > min_pos and RUBY_HIRA_RE.match(text[i - 1]):
+        j = i - 1
+        while j > min_pos and RUBY_HIRA_RE.match(text[j - 1]):
+            j -= 1
+        hira = text[j:i]
+        if (
+            j > min_pos
+            and re.match(r'[一-龥々〆ヵヶ]', text[j - 1])
+            and len(hira) <= 3
+            and not re.search(r'[のにはがをへともやたてでし]', hira)
+        ):
+            i = j
+            while i > min_pos and RUBY_CORE_RE.match(text[i - 1]):
+                i -= 1
+            continue
+        break
+    return i
+
+
+def apply_ruby(text):
+    out = []
+    pos = 0
+    for match in RUBY_RE.finditer(text):
+        gloss = match.group(1).strip()
+        if not gloss:
+            continue
+        segment = text[pos:match.start()]
+        pipe_pos = max(segment.rfind('｜'), segment.rfind('|'))
+        has_pipe = pipe_pos != -1 and not re.search(r'[（(）)]', segment[pipe_pos + 1:])
+        if not has_pipe and ('。' in gloss or len(gloss) > 60):
+            continue
+        if has_pipe:
+            start = pos + pipe_pos + 1
+            emit_end = pos + pipe_pos
+        else:
+            start = ruby_base_start(text, match.start(), pos)
+            emit_end = start
+        if start >= match.start():
+            continue
+        out.append(text[pos:emit_end])
+        out.append(
+            '<ruby>{}<rt>{}</rt></ruby>'.format(
+                html_escape(text[start:match.start()]),
+                html_escape(gloss),
+            )
+        )
+        pos = match.end()
+    out.append(text[pos:])
+    return ''.join(out)
 
 
 def illust_html(alt, src):
@@ -96,7 +166,7 @@ def md_to_episode_html(path):
             para_lines.append(s)
             i += 1
         if para_lines:
-            html_para = ('<br>\n                '.join(para_lines))
+            html_para = ('<br>\n                '.join(apply_ruby(line) for line in para_lines))
             out.append('                <p>{}</p>\n\n'.format(html_para))
     return ''.join(out)
 

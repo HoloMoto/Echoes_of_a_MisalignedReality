@@ -867,6 +867,17 @@ html[data-theme="light"] .btn-primary {
   font-size: 0.85rem;
 }
 
+.episode-text ruby {
+  ruby-position: over;
+}
+
+.episode-text rt {
+  font-size: 0.55em;
+  letter-spacing: 0.04em;
+  color: var(--df-cyan) !important;
+  font-weight: 400;
+}
+
 .episode-text p.scene-break {
   margin: 2.4rem 0;
   text-align: center;
