@@ -40,7 +40,7 @@
     var n;
     while ((n = walker.nextNode())) {
       var parent = n.parentElement;
-      if (!parent || parent.closest('.chapter-continue') || parent.closest('.chapter-break')) continue;
+      if (!parent || parent.closest('.chapter-continue') || parent.closest('.chapter-break') || parent.closest('rt')) continue;
       if (n.nodeValue && n.nodeValue.indexOf('《') !== -1) nodes.push(n);
     }
 

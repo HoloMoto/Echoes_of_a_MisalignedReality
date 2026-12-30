@@ -2,7 +2,7 @@
 <h2>7章　自他の境界線 — Solipsism —</h2>
 </div>
 
-                <p>『<ruby>Warning — ground emitters spoofing emergency squawk seven-seven-zero-zero on our current vector!<rt>警告――地上発信源が当機座標に緊急救難コード７７００を重畳！</rt></ruby>』<br>
+                <p>『<ruby>Warning — ground emitters spoofing emergency squawk seven-seven-zero-zero<rt>警告――地上発信源が緊急救難コード７７００を偽装</rt></ruby> <ruby>on our current vector!<rt>当機の現在座標に重畳！</rt></ruby>』<br>
                 『<ruby>Sefuri air-defense radar turning secondary interrogation on us!<rt>背振防空レーダー、当機へ二次照会波を指向！</rt></ruby>』</p>
 
                 <p>　遮光メッシュの向こうから飛んできた英語に、機内の空気が凍った。<br>
@@ -180,7 +180,7 @@
                 　外輪山の黒い稜線を腹で擦るように越え、半分灯りの死んだ瑠璃見の盆地が再び眼下へ迫ってくる。目指すのは山裾の斜面、旧郷土資料館の裏手へ続く水田の農道だった。</p>
 
                 <p>「<ruby>Echo to CIC.<rt>エコーより管制</rt></ruby> <ruby>Passive scan on the LZ — optical and thermal only, ignore radar ghosts.<rt>降下点を受動走査しろ――光学と熱源だけを見ろ、ゴーストは無視だ</rt></ruby>」<br>
-                『<ruby>Passive FLIR has three thermals by the farm road.<rt>受動赤外線、農道脇に熱源三</rt></ruby> <ruby>Smart-Eye beacons match local resident registry... skin temp thirty-six point four, respiration nominal.<rt>スマートアイ信号は住民台帳と一致……体表温度三六・四、呼吸変位も正常</rt></ruby> <ruby>Tagged green civilians — weapons safe.<rt>一般民間人と判定――火器安全ロック</rt></ruby>』</p>
+                『<ruby>Passive FLIR has three thermals by the farm road.<rt>受動赤外線、農道脇に熱源三</rt></ruby> <ruby>Smart-Eye beacons match local resident registry...<rt>スマートアイ信号は住民台帳と一致……</rt></ruby> <ruby>skin temp thirty-six point four, respiration nominal.<rt>体表温度三六・四、呼吸変位も正常</rt></ruby> <ruby>Tagged green civilians — weapons safe.<rt>一般民間人と判定――火器安全ロック</rt></ruby>』</p>
 
                 <p>　受話器を耳に当てていた清水の眉が、ぴくりと跳ねた。</p>
 
@@ -249,18 +249,37 @@
 
                 <p>　その時、農道が尽きる前方の雑木林で、白いヘッドライトが一度だけ短く瞬いた。</p>
 
-                <p>「木村さんの車です！」</p>
+                <p class="scene-break">ーーーー</p>
 
-                <p>　清水が泥を払って顔を上げた。<br>
-                　木立の暗がりから滑り出た黒塗りの装甲バン。そのスライドドアの脇に立つ小柄な木村佳織の後ろから、黒い防寒上着を羽織った人影が転がり出るように一歩前へ出た。</p>
+                <p>　数十秒前、北林道の出口に停めた装甲バンの助手席で、永洞綾はフロントガラスの向こうの闇を食い入るように見つめていた。</p>
+
+                <p>　車内の照明はすべて落とされている。運転席の木村佳織の耳元で、英語の怒号が短く弾けた。</p>
+
+                <p>『<ruby>Abort landing!<rt>着陸中止！</rt></ruby> <ruby>Ambush on the LZ — those three greens are disguised TALOS!<rt>降下点に伏兵――下の民間人三つは生体偽装したタロスだ！</rt></ruby>』<br>
+                『<ruby>Lead copies! Break off after drop — Hex, move your van to the treeline for pickup!<rt>リード了解！　投下後ただちに離脱――ヘックス、林縁へ車両を回して回収して！</rt></ruby>』</p>
+
+                <p>「掴まってください、先生！」</p>
+
+                <p>　木村が無灯火のままアクセルを床まで踏み抜いた。重い車体が林道の砂利を跳ね飛ばして斜面を滑り降りる。<br>
+                　杉木立の隙間のすぐ先――水を張った暗い田んぼの真ん中で、乾いた破砕音とオレンジ色のマズルフラッシュが続けざまに爆ぜたのが見えた。あそこに千花がいる。</p>
+
+                <p>　農道と林道が交わる雑木林の縁で木村が急ブレーキを踏み、合図のハイビームを一度だけ白く閃かせた。<br>
+                　車が完全に止まるより早く、綾はシートベルトを外して後部のスライドドアを力任せに引き開け、湿った落ち葉の上へ飛び降りていた。</p>
+
+                <p>「永洞先生、車の陰から出ないで！」</p>
+
+                <p>　木村の制止も耳に入らなかった。<br>
+                　暗い排水溝の脇から、白衣の女性に腕を引かれて泥だらけで走ってくる小さな制服の姿が見えた。右肩が裂け、白い固定具が月明かりに浮いている。</p>
 
                 <p>「千花ちゃん……！」</p>
 
-                <p>　永洞綾の声だった。<br>
-                　月明かりの下で、泣き出しそうに歪んだ綾の顔が見えた。</p>
+                <p>　声を上げた綾の目に、泥のついた千花の顔が映った。安堵で胸が緩みかけたその瞬間、千花の瞳が恐怖に見開かれ、綾の背後――誰もいないはずの暗い雑木林の一点を睨んだ。<br>
+                　背後の枯れ草が、風もないのに音もなく倒れた気がした。</p>
 
-                <p>　次の瞬間、千花の頭の中で氷の線が跳ねた。<br>
-                　さっき右の休耕田に伏せていた四体目だ。排水溝の二人には目もくれず、枯れ草の陰を無音で疾走し、林の縁に立った遮蔽物のない綾の斜め後ろへと回り込んでいた。<br>
+                <p class="scene-break">ーーーー</p>
+
+                <p>　千花の頭の中で、氷の線が跳ねていた。<br>
+                　さっき右の休耕田に伏せていた四体目だ。排水溝の二人には目もくれず、枯れ草の陰を無音で疾走し、林の縁に飛び出した遮蔽物のない綾の斜め後ろへと回り込んでいた。<br>
                 　呼吸のない黒い影が膝をつき、VSARの銃床を肩へ当てる。赤い照準線が、綾のこめかみへ真っ直ぐに伸びた。</p>
 
                 <p>　声では間に合わない。</p>
