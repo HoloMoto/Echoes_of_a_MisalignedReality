@@ -74,6 +74,52 @@
     updateBadgeText();
   }
 
+  function detectTelemetryProfile() {
+    var path = (window.location.pathname || window.location.href || '').toLowerCase();
+    var p2 = path.match(/part2_episode(\d+)\.html/);
+    if (p2) {
+      return { code: 'EW-2076 // P2-0' + p2[1], startM: 58, endM: 42, unit: 'ALT', sector: 'TOKYO-EW' };
+    }
+    var ep = path.match(/episode(\d+)\.html/);
+    if (ep) {
+      var n = parseInt(ep[1], 10);
+      var table = {
+        1: [245, 218, 'RURIMI-SURFACE'],
+        2: [232, 224, 'OLD-SCHOOL'],
+        3: [228, 215, 'GYM-PERIMETER'],
+        4: [225, 210, 'SANDBOX-GRID'],
+        5: [215, 195, 'ESC-ROUTE'],
+        6: [195, 450, 'RAICHO-CIC'],
+        7: [450, 3, 'EMCON-LZ'],
+        8: [85, 340, 'RELAY-HUT'],
+        9: [230, -5, 'ARCHIVE-B1F'],
+        10: [-5, 215, 'PHASE2-GRID'],
+        11: [260, 145, 'WATER-PLANT'],
+        12: [145, 130, 'THEATER-LOG'],
+        13: [225, -14, 'SYNC-SHAFT'],
+        14: [-14, -52, 'CONDUIT-02'],
+        15: [-52, -88, 'ANALOG-HATCH']
+      };
+      var row = table[n] || [210, -88, 'RURIMI-TURMOIL'];
+      return {
+        code: 'LOG // EP-' + (n < 10 ? '0' + n : n),
+        startM: row[0],
+        endM: row[1],
+        sector: row[2]
+      };
+    }
+    if (path.indexOf('characters.html') !== -1) {
+      return { code: 'DOSSIER // SUSANOO-DFS', startM: 320, endM: 120, sector: 'BIOMETRIC-DB' };
+    }
+    if (path.indexOf('world.html') !== -1) {
+      return { code: 'ATLAS // REDBOX-INDEX', startM: 450, endM: -88, sector: 'CALDERA-CORE' };
+    }
+    if (path.indexOf('story.html') !== -1) {
+      return { code: 'ARCHIVE // RECORD-TREE', startM: 450, endM: -88, sector: 'TIMELINE-2073' };
+    }
+    return { code: 'OPTICAL // SECTOR-RURIMI', startM: 450, endM: -88, sector: 'CALDERA-01' };
+  }
+
   /* ---------- Canvas 2D Spatial Field ---------- */
   function initSpatialCanvas() {
     if (document.getElementById('syncretic-canvas')) return;
@@ -82,10 +128,48 @@
     canvas.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(canvas, document.body.firstChild);
 
+    var profile = detectTelemetryProfile();
     var frame = document.createElement('div');
     frame.className = 'syncretic-hud-frame';
     frame.setAttribute('aria-hidden', 'true');
+    frame.innerHTML =
+      '<span class="hud-reticle-corner hud-rc-tl"></span>' +
+      '<span class="hud-reticle-corner hud-rc-tr"></span>' +
+      '<span class="hud-reticle-corner hud-rc-bl"></span>' +
+      '<span class="hud-reticle-corner hud-rc-br"></span>' +
+      '<div class="hud-top-telemetry">' +
+        '<span class="hud-top-left">' + profile.code + ' // ' + profile.sector + '</span>' +
+        '<span class="hud-top-center">BRG 274° ──┼── IFF: FRIENDLY [NPSC/DFS]</span>' +
+        '<span class="hud-top-right" id="hudSyncReadout">OPTICAL SYNC 000%</span>' +
+      '</div>' +
+      '<div class="hud-alt-rail">' +
+        '<div class="hud-alt-scale">' +
+          '<div class="hud-alt-marker" id="hudAltMarker">' +
+            '<span class="hud-alt-caret">◀</span>' +
+            '<span class="hud-alt-val" id="hudAltVal">+0245m</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hud-alt-sector">' + profile.sector + '</div>' +
+      '</div>';
     document.body.appendChild(frame);
+
+    var altMarkerEl = frame.querySelector('#hudAltMarker');
+    var altValEl = frame.querySelector('#hudAltVal');
+    var syncReadoutEl = frame.querySelector('#hudSyncReadout');
+
+    function updateScrollTelemetry() {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = docH > 0 ? Math.min(1, Math.max(0, (window.scrollY || 0) / docH)) : 0;
+      var pct = Math.round(ratio * 100);
+      var curM = Math.round(profile.startM + (profile.endM - profile.startM) * ratio);
+      var sign = curM >= 0 ? 'ALT +' : 'DEP -';
+      var absStr = String(Math.abs(curM)).padStart(4, '0');
+      if (altMarkerEl) altMarkerEl.style.top = (ratio * 100).toFixed(1) + '%';
+      if (altValEl) altValEl.textContent = sign + absStr + 'm';
+      if (syncReadoutEl) syncReadoutEl.textContent = 'OPTICAL SYNC ' + String(pct).padStart(3, '0') + '%';
+    }
+    updateScrollTelemetry();
+    window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
 
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -139,23 +223,23 @@
 
       ctx.clearRect(0, 0, width, height);
 
-      var alphaScale = episodeMode ? 0.36 : 1;
+      var alphaScale = episodeMode ? 0.34 : 1;
       var primaryRgb = isAnalog
         ? '139, 58, 43'
         : isLight
-          ? '8, 145, 178'
-          : '103, 232, 249';
+          ? '14, 116, 144'
+          : '94, 234, 212';
       var secondaryRgb = isAnalog
         ? '45, 76, 99'
         : isLight
-          ? '79, 70, 229'
-          : '165, 180, 252';
-      var alertRgb = '253, 164, 175';
+          ? '2, 132, 199'
+          : '56, 189, 248';
+      var alertRgb = '251, 113, 133';
 
-      // Subtle architectural grid lines with scroll parallax
+      // Subtle architectural grid lines + optical crosshair ticks with scroll parallax
       var gridSize = isAnalog ? 56 : 72;
       var offsetY = (scrollY * 0.14) % gridSize;
-      ctx.strokeStyle = 'rgba(' + primaryRgb + ', ' + (0.04 * alphaScale) + ')';
+      ctx.strokeStyle = 'rgba(' + primaryRgb + ', ' + (0.042 * alphaScale) + ')';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (var gx = 0; gx < width; gx += gridSize) {
@@ -167,6 +251,30 @@
         ctx.lineTo(width, gy);
       }
       ctx.stroke();
+
+      // Precision reticle '+' marks at major grid intersections + slow horizontal sensor sweep
+      ctx.strokeStyle = 'rgba(' + primaryRgb + ', ' + (0.14 * alphaScale) + ')';
+      ctx.beginPath();
+      var majorStep = gridSize * 3;
+      for (var cx = majorStep; cx < width; cx += majorStep) {
+        for (var cy = -offsetY + gridSize; cy < height; cy += majorStep) {
+          ctx.moveTo(cx - 4, cy);
+          ctx.lineTo(cx + 4, cy);
+          ctx.moveTo(cx, cy - 4);
+          ctx.lineTo(cx, cy + 4);
+        }
+      }
+      ctx.stroke();
+
+      if (!reduceMotion && !isAnalog) {
+        var scanY = ((t * 38) % (height + 120)) - 60;
+        var grad = ctx.createLinearGradient(0, scanY - 32, 0, scanY + 32);
+        grad.addColorStop(0, 'rgba(' + primaryRgb + ', 0)');
+        grad.addColorStop(0.5, 'rgba(' + primaryRgb + ', ' + (0.03 * alphaScale) + ')');
+        grad.addColorStop(1, 'rgba(' + primaryRgb + ', 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, scanY - 32, width, 64);
+      }
 
       // Update & draw neural nodes + connections
       var linkDist = episodeMode ? 105 : 145;

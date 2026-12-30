@@ -108,11 +108,11 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', '読書HUDコントロール');
     bar.innerHTML =
-      '<span class="ep-hud-pct" id="epHudPct">0%</span>' +
-      '<button type="button" class="ep-hud-btn" id="epSizeBtn" title="文字サイズ切替">文字 A±</button>' +
-      '<button type="button" class="ep-hud-btn" id="epLeadBtn" title="行間切替">行間</button>' +
-      '<button type="button" class="ep-hud-btn" id="epOpticsBtn" title="《》光学装飾の切替">《》装飾</button>' +
-      '<button type="button" class="ep-hud-btn" id="epFocusBtn" title="集中読書モード">集中</button>';
+      '<span class="ep-hud-pct" id="epHudPct">SYNC 000%</span>' +
+      '<button type="button" class="ep-hud-btn" id="epSizeBtn" title="文字サイズ切替">[A±] 文字</button>' +
+      '<button type="button" class="ep-hud-btn" id="epLeadBtn" title="行間切替">[LEAD] 行間</button>' +
+      '<button type="button" class="ep-hud-btn" id="epOpticsBtn" title="《》光学装飾の切替">[OPT] 《》</button>' +
+      '<button type="button" class="ep-hud-btn" id="epFocusBtn" title="集中読書モード">[FOCUS] 集中</button>';
     document.body.appendChild(bar);
 
     var pctEl = bar.querySelector('#epHudPct');
@@ -182,7 +182,9 @@
     function onScroll() {
       var docH = document.documentElement.scrollHeight - window.innerHeight;
       var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 100;
-      pctEl.textContent = Math.round(pct) + '%';
+      var rounded = Math.round(pct);
+      pctEl.textContent = 'SYNC ' + String(rounded).padStart(3, '0') + '%';
+      pctEl.style.setProperty('--ep-sync-ratio', (pct / 100).toFixed(3));
 
       if (pct >= 88 && !marked) {
         marked = true;

@@ -91,8 +91,8 @@
       var cy = h / 2;
       var t = (now - startTime) * 0.001;
       var isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      var cyan = isLight ? '8, 145, 178' : '103, 232, 249';
-      var violet = isLight ? '79, 70, 229' : '165, 180, 252';
+      var cyan = isLight ? '14, 116, 144' : '94, 234, 212';
+      var violet = isLight ? '2, 132, 199' : '56, 189, 248';
 
       ctx.clearRect(0, 0, w, h);
 

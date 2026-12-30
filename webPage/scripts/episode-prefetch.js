@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var CACHE_NAME = 'hs-episode-cache-v8';
+  var CACHE_NAME = 'hs-episode-cache-v9';
   var MAX_PART1 = 15;
   var MAX_PART2 = 2;
   var SW_URL = 'sw.js';

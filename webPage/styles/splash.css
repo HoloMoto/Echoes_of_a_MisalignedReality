@@ -13,8 +13,8 @@
   --fui-bg: #03060d;
   --fui-bg-radial: radial-gradient(circle at 50% 45%, rgba(18, 48, 74, 0.42), rgba(3, 6, 13, 0.98) 72%);
   --fui-text: #d8f4ff;
-  --fui-accent: #67e8f9;
-  --fui-violet: #a5b4fc;
+  --fui-accent: #5eead4;
+  --fui-violet: #38bdf8;
   --fui-text-shadow: 0 0 18px rgba(34, 211, 238, 0.45), 2px 2px 6px rgba(0, 0, 0, 0.7);
   --fui-grid: rgba(103, 232, 249, 0.065);
   --fui-scan: rgba(103, 232, 249, 0.04);
@@ -28,7 +28,7 @@ html[data-theme="light"] #fui-splash {
   --fui-bg-radial: radial-gradient(circle at 50% 45%, rgba(224, 242, 254, 0.7), rgba(246, 249, 252, 0.98) 75%);
   --fui-text: #273445;
   --fui-accent: #0891b2;
-  --fui-violet: #4f46e5;
+  --fui-violet: #0284c7;
   --fui-text-shadow: 2px 2px 6px rgba(8, 145, 178, 0.16);
   --fui-grid: rgba(8, 145, 178, 0.075);
   --fui-scan: rgba(8, 145, 178, 0.035);

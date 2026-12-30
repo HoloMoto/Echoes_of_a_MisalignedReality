@@ -7,20 +7,20 @@
    ============================================================ */
 
 html[data-theme="dark"] {
-  --df-bg: #04070d;
-  --df-bg-2: #081020;
-  --df-panel: rgba(10, 20, 36, 0.78);
-  --df-cyan: #67e8f9;
+  --df-bg: #02060c;
+  --df-bg-2: #06101d;
+  --df-panel: rgba(6, 15, 28, 0.84);
+  --df-cyan: #5eead4;
   --df-cyan-strong: #22d3ee;
-  --df-violet: #a5b4fc;
-  --df-line: rgba(103, 232, 249, 0.28);
-  --df-text: #e6f1ff;
+  --df-violet: #38bdf8;
+  --df-line: rgba(94, 234, 212, 0.32);
+  --df-text: #e4f2f7;
 }
 
 html[data-theme="dark"] body {
   background:
-    radial-gradient(1100px 520px at 12% -8%, rgba(34, 211, 238, 0.13), transparent 60%),
-    radial-gradient(900px 480px at 88% 108%, rgba(129, 140, 248, 0.12), transparent 60%),
+    radial-gradient(1100px 520px at 12% -8%, rgba(34, 211, 238, 0.11), transparent 60%),
+    radial-gradient(900px 480px at 88% 108%, rgba(14, 116, 144, 0.14), transparent 60%),
     linear-gradient(180deg, var(--df-bg) 0%, var(--df-bg-2) 55%, var(--df-bg) 100%);
   color: var(--df-text);
 }
@@ -70,12 +70,12 @@ html[data-theme="dark"] .section-kicker {
 }
 
 html[data-theme="dark"] .hero-copy .title-main {
-  background: linear-gradient(92deg, #ffffff 10%, var(--df-cyan) 55%, var(--df-violet) 95%);
+  background: linear-gradient(180deg, #ffffff 30%, #a5f3fc 78%, var(--df-cyan) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.35));
+  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.28));
 }
 
 html[data-theme="dark"] .hero-catchphrase {
@@ -86,14 +86,22 @@ html[data-theme="dark"] .hero-description {
   color: #a9bdd6;
 }
 
-/* ---- ヒーローパネル / ターミナル断片: 発光する計器盤 ---- */
+/* ---- ヒーローパネル / ターミナル断片: 発光する戦術計器盤 ---- */
 html[data-theme="dark"] .hero-panel {
-  background: var(--df-panel);
+  border-radius: 0 !important;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  background:
+    linear-gradient(var(--df-cyan), var(--df-cyan)) 0 0 / 18px 2px no-repeat,
+    linear-gradient(var(--df-cyan), var(--df-cyan)) 100% 0 / 18px 2px no-repeat,
+    linear-gradient(var(--df-cyan), var(--df-cyan)) 100% 0 / 2px 18px no-repeat,
+    linear-gradient(var(--df-cyan), var(--df-cyan)) 0 100% / 18px 2px no-repeat,
+    linear-gradient(var(--df-cyan), var(--df-cyan)) 0 100% / 2px 18px no-repeat,
+    var(--df-panel);
   border: 1px solid var(--df-line);
   box-shadow:
     0 0 0 1px rgba(4, 10, 18, 0.6),
-    0 0 34px rgba(34, 211, 238, 0.16),
-    inset 0 0 24px rgba(34, 211, 238, 0.05);
+    0 0 34px rgba(34, 211, 238, 0.14),
+    inset 0 0 28px rgba(34, 211, 238, 0.05);
   backdrop-filter: blur(8px);
 }
 
@@ -122,16 +130,20 @@ html[data-theme="dark"] .orbit-node {
   box-shadow: 0 0 12px rgba(103, 232, 249, 0.9);
 }
 
-/* ---- ボタン: 主ボタンはシアンの発光、副ボタンは輪郭光 ---- */
+/* ---- ボタン: 角切り戦術コマンドプレート（紫グラデ廃止） ---- */
 html[data-theme="dark"] .btn-primary {
-  background: linear-gradient(92deg, var(--df-cyan-strong), #818cf8);
-  color: #03141c;
-  border: none;
-  box-shadow: 0 0 22px rgba(34, 211, 238, 0.45);
+  background:
+    repeating-linear-gradient(-45deg, rgba(94, 234, 212, 0.07) 0 4px, transparent 4px 10px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.24), rgba(14, 116, 144, 0.14));
+  color: var(--df-cyan);
+  border: 1px solid var(--df-cyan);
+  box-shadow: inset 3px 0 0 var(--df-cyan), 0 0 20px rgba(34, 211, 238, 0.24);
 }
 
 html[data-theme="dark"] .btn-primary:hover {
-  box-shadow: 0 0 32px rgba(34, 211, 238, 0.7);
+  background: var(--df-cyan);
+  color: #02131c;
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.55);
 }
 
 html[data-theme="dark"] .btn-secondary {
@@ -182,8 +194,8 @@ html[data-theme="dark"] .keyword-tag {
    （2026-11-05 ブラウザ確認で「白背景に白文字で読めない」と判明した箇所の修正） */
 html[data-theme="dark"] .episode-gateway {
   background:
-    linear-gradient(90deg, rgba(34, 211, 238, 0.06), transparent 30%, transparent 70%, rgba(129, 140, 248, 0.06)),
-    #060b14;
+    linear-gradient(90deg, rgba(34, 211, 238, 0.06), transparent 30%, transparent 70%, rgba(14, 116, 144, 0.08)),
+    #040a13;
   border-top: 1px solid var(--df-line);
   border-bottom: 1px solid var(--df-line);
 }

@@ -437,8 +437,8 @@
 
       var light = isLightTheme();
       var analog = isAnalogActive();
-      var cyan = analog ? '139, 58, 43' : light ? '8, 145, 178' : '103, 232, 249';
-      var violet = analog ? '45, 76, 99' : light ? '79, 70, 229' : '165, 180, 252';
+      var cyan = analog ? '139, 58, 43' : light ? '14, 116, 144' : '94, 234, 212';
+      var violet = analog ? '45, 76, 99' : light ? '180, 83, 9' : '245, 158, 11';
       var rose = '253, 164, 175';
 
       ctx.clearRect(0, 0, width, height);
@@ -924,8 +924,8 @@
       var t = (now - start) * 0.001;
       var light = isLightTheme();
       var analog = isAnalogActive();
-      var cyan = analog ? '139, 58, 43' : light ? '8, 145, 178' : '103, 232, 249';
-      var violet = analog ? '45, 76, 99' : light ? '79, 70, 229' : '165, 180, 252';
+      var cyan = analog ? '139, 58, 43' : light ? '14, 116, 144' : '94, 234, 212';
+      var violet = analog ? '45, 76, 99' : light ? '180, 83, 9' : '245, 158, 11';
       var cx = w / 2;
       var waterY = h * 0.44;
 

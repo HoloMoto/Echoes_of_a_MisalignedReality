@@ -103,7 +103,7 @@ html[data-theme="light"] .radar-canvas-wrap {
 }
 
 .radar-signal-chip[data-kind="keyword"] {
-  border-color: rgba(165, 180, 252, 0.28);
+  border-color: rgba(245, 158, 11, 0.35);
 }
 
 .radar-signal-chip[data-kind="secret"] {

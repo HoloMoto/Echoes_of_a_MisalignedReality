@@ -1,38 +1,113 @@
 /* ==========================================================================
-   Episode Third-Eye Reading HUD & Typography Controls (Step 3)
+   Episode Third-Eye Reading HUD & Tactical Chapter Dossier (Step 3 / FUI)
    フォント不変: Noto Sans JP / GAU Root / Share Tech Mono
    ========================================================================== */
 
+/* ---------- Episode Top Title Plate & Chapter Break Dossier ---------- */
+section.episode-header .episode-title {
+  position: relative;
+  min-width: min(92vw, 560px);
+  padding: 2rem 2.6rem 1.8rem;
+  border: 1px solid var(--df-line);
+  border-top: 2px solid var(--df-cyan);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  background:
+    linear-gradient(var(--df-cyan), var(--df-cyan)) 100% 0 / 2px 16px no-repeat,
+    linear-gradient(var(--df-cyan), var(--df-cyan)) 0 100% / 16px 2px no-repeat,
+    repeating-linear-gradient(90deg, rgba(94, 234, 212, 0.025) 0 1px, transparent 1px 32px),
+    var(--df-panel);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28), inset 0 0 24px rgba(34, 211, 238, 0.05);
+}
+
+section.episode-header .episode-title::before {
+  content: 'OPTICAL ARCHIVE // DECLASSIFIED RECORD';
+  display: block;
+  margin-bottom: 0.7rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  color: var(--df-cyan);
+  opacity: 0.82;
+}
+
+.episode-text .chapter-break {
+  position: relative;
+  text-align: left;
+  margin: 2.5rem 0 3.2rem;
+  padding: 1.45rem 1.8rem;
+  border-left: 3px solid var(--df-cyan) !important;
+}
+
+.episode-text .chapter-break::before {
+  content: 'RECORD STREAM // SYNCHRONIZED';
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  color: var(--df-cyan);
+  opacity: 0.85;
+}
+
+.episode-text .chapter-break h2 {
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  color: var(--df-text) !important;
+  text-shadow: none !important;
+}
+
+.episode-text .chapter-continue {
+  position: relative;
+  padding: 2.4rem 2rem;
+  border-top: 2px solid var(--df-cyan) !important;
+}
+
+.episode-text .chapter-continue::before {
+  content: 'END OF RECORD STREAM // NEXT NODE STANDBY';
+  display: block;
+  margin-bottom: 0.8rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  color: var(--df-cyan);
+  opacity: 0.8;
+}
+
+/* ---------- Floating VA64 Visor Reading HUD Bar ---------- */
 .episode-hud-bar {
   position: fixed;
   left: 50%;
-  bottom: 1.1rem;
+  bottom: 0.95rem;
   transform: translateX(-50%);
   z-index: 1150;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.42rem 0.65rem;
+  gap: 0.35rem;
+  padding: 0.4rem 0.65rem;
   border: 1px solid var(--df-line);
-  border-radius: 999px;
+  border-left: 3px solid var(--df-cyan);
+  border-radius: 0;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   background: var(--df-panel-strong);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 22px var(--df-glow);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 20px var(--df-glow);
 }
 
 .ep-hud-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.35rem 0.65rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: transparent;
+  padding: 0.32rem 0.62rem;
+  border: 1px solid var(--df-line-soft);
+  border-radius: 0;
+  background: rgba(34, 211, 238, 0.03);
   color: var(--df-text-muted);
   font-family: 'Share Tech Mono', 'Noto Sans JP', monospace;
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
   cursor: pointer;
   transition: all 0.18s ease;
   white-space: nowrap;
@@ -40,18 +115,35 @@
 
 .ep-hud-btn:hover,
 .ep-hud-btn.is-active {
-  border-color: var(--df-line);
-  background: rgba(34, 211, 238, 0.14);
+  border-color: var(--df-cyan);
+  background: rgba(34, 211, 238, 0.16);
   color: var(--df-cyan);
+  box-shadow: inset 0 -2px 0 var(--df-cyan);
 }
 
 .ep-hud-pct {
-  padding: 0 0.45rem;
+  position: relative;
+  padding: 0.12rem 0.55rem 0.24rem;
+  margin-right: 0.15rem;
+  border-right: 1px solid var(--df-line-soft);
   font-family: 'Share Tech Mono', monospace;
   font-size: 0.72rem;
+  letter-spacing: 0.1em;
   color: var(--df-cyan);
-  min-width: 3.1rem;
+  min-width: 5.4rem;
   text-align: center;
+}
+
+.ep-hud-pct::after {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  bottom: 0.06rem;
+  height: 2px;
+  width: calc((100% - 1rem) * var(--ep-sync-ratio, 0));
+  background: var(--df-cyan);
+  box-shadow: 0 0 6px var(--df-cyan);
+  transition: width 0.1s linear;
 }
 
 /* Text size & line height presets (keeps Noto Sans JP!) */
